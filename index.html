@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Exploring Restaurants With Crafted Famous Flavours</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<button class="toggle-btn" onclick="toggleMode()">🌙 Toggle Mode</button>
+
+<!-- WELCOME -->
+<div class="page active bg" id="welcome"
+style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0');">
+<div class="overlay">
+<h1>🍽 Welcome</h1>
+<h2>Exploring Restaurants With Crafted Famous Flavours</h2>
+<div style="text-align:center">
+<button onclick="goHome()">Start Exploring</button>
+</div>
+</div>
+</div>
+
+<!-- HOME -->
+<div class="page" id="home">
+<h2>Select Your City</h2>
+<select onchange="loadCity(this.value)">
+<option value="">Select City</option>
+<option>Hyderabad</option>
+<option>Vizag</option>
+<option>Vijayawada</option>
+<option>Mumbai</option>
+<option>Kerala</option>
+<option>Bangalore</option>
+<option>Chennai</option>
+<option>Delhi</option>
+</select>
+
+<div class="grid" id="restaurantList"></div>
+</div>
+
+<!-- DETAILS -->
+<div class="page" id="detailsPage">
+<button onclick="goHome()">⬅ Back</button>
+
+<h2 id="resName"></h2>
+
+<img id="resImg"
+style="width:100%;max-height:300px;object-fit:cover;border-radius:10px">
+
+<div class="section-box">
+<h3>🍴 Special Foods</h3>
+<ul id="foodList"></ul>
+</div>
+
+<button onclick="goReviews()">Next ➜ Reviews</button>
+</div>
+
+<!-- REVIEWS -->
+<div class="page" id="reviewsPage">
+
+<button onclick="goDetails()">⬅ Back</button>
+
+<h2>⭐ Reviews</h2>
+
+<div class="section-box">
+
+<div id="reviewList"></div>
+
+<input type="text" id="newReview" placeholder="Write review">
+
+<button onclick="addReview()">Add Review</button>
+
+</div>
+
+<button onclick="goContact()">Next ➜ Contact</button>
+
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="contactPage">
+
+<button onclick="goReviews()">⬅ Back</button>
+
+<h2>📞 Contact & Hours</h2>
+
+<div class="section-box">
+
+<p><b>Phone:</b> <span id="resPhone"></span></p>
+
+<p><b>Address:</b> <span id="resAddress"></span></p>
+
+<p><b>Opening Hours:</b> <span id="resHours"></span></p>
+
+</div>
+
+<iframe id="mapFrame"></iframe>
+
+<a id="directionBtn" target="_blank">
+<button>Get Directions</button>
+</a>
+
+<br>
+
+<button onclick="goBookingChoice()">Next ➜</button>
+
+</div>
+
+<!-- BOOKING CHOICE -->
+<div class="page" id="bookingChoicePage">
+
+<h2>🪑 Do You Want To Book a Seat?</h2>
+
+<div class="section-box" style="text-align:center">
+
+<button onclick="goBooking()">Yes</button>
+
+<button onclick="skipBooking()">No</button>
+
+</div>
+
+</div>
+
+<!-- BOOKING -->
+<div class="page" id="bookingPage">
+
+<button onclick="goBookingChoice()">⬅ Back</button>
+
+<h2>🪑 Online Seat Booking</h2>
+
+<div class="section-box">
+
+<input type="text" id="custName" placeholder="Your Name">
+
+<input type="text" id="custPhone" placeholder="Phone Number">
+
+<input type="date" id="bookingDate">
+
+<input type="time" id="bookingTime">
+
+<input type="number" id="seatCount" min="1" max="20" value="1">
+
+<button onclick="confirmBooking()">Confirm Booking</button>
+
+</div>
+
+</div>
+
+<!-- THANK YOU -->
+<div class="page bg" id="thankyouPage"
+style="background-image:url('https://images.unsplash.com/photo-1499028344343-cd173ffc68a9');">
+
+<div class="overlay">
+
+<h1 id="thankMessage">Thank You 🍽</h1>
+
+<div class="section-box" id="bookingDetails"
+style="color:black;display:none;max-width:400px;margin:auto;">
+
+<p><b>Name:</b> <span id="thankName"></span></p>
+
+<p><b>Phone:</b> <span id="thankPhone"></span></p>
+
+<p><b>Date:</b> <span id="thankDate"></span></p>
+
+<p><b>Time:</b> <span id="thankTime"></span></p>
+
+<p><b>Seats:</b> <span id="thankSeats"></span></p>
+
+</div>
+
+<br>
+
+<button onclick="goHome()">Go Home</button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
